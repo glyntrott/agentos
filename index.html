@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eisenhower Matrix Todo App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Eisenhower Matrix</h1>
+            <p class="subtitle">Prioritize what matters most</p>
+        </header>
+
+        <section class="controls">
+            <button id="addTodoBtn" class="btn btn-primary">+ Add Task</button>
+            <div class="filter-container">
+                <label for="personFilter">Filter by Person:</label>
+                <select id="personFilter">
+                    <option value="">All People</option>
+                </select>
+            </div>
+        </section>
+
+        <main class="matrix-grid">
+            <div class="quadrant urgent-important" data-quadrant="urgent-important">
+                <div class="quadrant-header">
+                    <h2>Do First</h2>
+                    <span class="quadrant-badge">Urgent & Important</span>
+                </div>
+                <div class="todo-list" id="urgent-important-list"></div>
+            </div>
+
+            <div class="quadrant important" data-quadrant="important">
+                <div class="quadrant-header">
+                    <h2>Schedule</h2>
+                    <span class="quadrant-badge">Important, Not Urgent</span>
+                </div>
+                <div class="todo-list" id="important-list"></div>
+            </div>
+
+            <div class="quadrant urgent" data-quadrant="urgent">
+                <div class="quadrant-header">
+                    <h2>Delegate</h2>
+                    <span class="quadrant-badge">Urgent, Not Important</span>
+                </div>
+                <div class="todo-list" id="urgent-list"></div>
+            </div>
+
+            <div class="quadrant neither" data-quadrant="neither">
+                <div class="quadrant-header">
+                    <h2>Eliminate</h2>
+                    <span class="quadrant-badge">Not Urgent or Important</span>
+                </div>
+                <div class="todo-list" id="neither-list"></div>
+            </div>
+        </main>
+
+        <!-- Add/Edit Modal -->
+        <div id="todoModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Add New Task</h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <form id="todoForm">
+                    <input type="hidden" id="todoId">
+
+                    <div class="form-group">
+                        <label for="todoTitle">Task Title *</label>
+                        <input type="text" id="todoTitle" required placeholder="Enter task title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="todoDescription">Description</label>
+                        <textarea id="todoDescription" rows="3" placeholder="Optional description"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="isUrgent">
+                                <span class="checkbox-custom urgent-check"></span>
+                                <span>Urgent (U)</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="isImportant">
+                                <span class="checkbox-custom important-check"></span>
+                                <span>Important (I)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assignedPerson">Assign To</label>
+                            <div class="person-input-container">
+                                <select id="assignedPerson">
+                                    <option value="">Unassigned</option>
+                                </select>
+                                <button type="button" id="addPersonBtn" class="btn btn-small">+</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dueDate">Due Date</label>
+                            <input type="date" id="dueDate">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Person Modal -->
+        <div id="personModal" class="modal">
+            <div class="modal-content modal-small">
+                <div class="modal-header">
+                    <h2>Add New Person</h2>
+                    <button class="close-btn" id="closePersonModal">&times;</button>
+                </div>
+                <form id="personForm">
+                    <div class="form-group">
+                        <label for="personName">Person Name *</label>
+                        <input type="text" id="personName" required placeholder="Enter name">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelPersonBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Person</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Manage People Modal -->
+        <div id="managePeopleModal" class="modal">
+            <div class="modal-content modal-small">
+                <div class="modal-header">
+                    <h2>Manage People</h2>
+                    <button class="close-btn" id="closeManagePeopleModal">&times;</button>
+                </div>
+                <div class="people-list" id="peopleList"></div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary" id="addNewPersonFromManage">+ Add Person</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
